@@ -166,21 +166,23 @@ function renderServiceSelect() {
   const grid = document.getElementById('serviceSelectGrid');
   if (!grid) return;
   
-  grid.innerHTML = allServices.map(service => `
-    <label class="service-checkbox ${selectedServices.has(service.id) ? 'selected' : ''}" 
+  grid.innerHTML = allServices.map(service => {
+    const isSelected = selectedServices.has(service.id);
+    return `
+      <div class="service-checkbox ${isSelected ? 'selected' : ''}" 
            onclick="toggleService(${service.id}, this)">
-      <input type="checkbox" value="${service.id}" ${selectedServices.has(service.id) ? 'checked' : ''}>
-      <span class="check-mark">✓</span>
-      <div class="service-info">
-        <h4>${service.icon} ${service.name}</h4>
-        <p>${service.description}</p>
-        <div class="service-meta">
-          <span class="service-price">${formatCurrency(service.price)}</span>
-          <span class="service-duration">⏱ ${service.duration_estimate}</span>
+        <span class="check-mark">✓</span>
+        <div class="service-info">
+          <h4>${service.icon} ${service.name}</h4>
+          <p>${service.description}</p>
+          <div class="service-meta">
+            <span class="service-price">${formatCurrency(service.price)}</span>
+            <span class="service-duration">⏱ ${service.duration_estimate}</span>
+          </div>
         </div>
       </div>
-    </label>
-  `).join('');
+    `;
+  }).join('');
 }
 
 function toggleService(id, element) {

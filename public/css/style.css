@@ -648,6 +648,7 @@ select.form-control {
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: var(--transition);
+  user-select: none;
 }
 
 .service-checkbox:hover {
